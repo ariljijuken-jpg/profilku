@@ -1,0 +1,1604 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jijuken_Corp | We Are Connecting - Profil & Portal Kerja</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                            800: '#1e40af',
+                            900: '#0f172a',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            #printable-rab-area, #printable-rab-area * {
+                visibility: visible;
+            }
+            #printable-rab-area {
+                position: fixed;
+                left: 0;
+                top: 0;
+                width: 100%;
+                background: white !important;
+                color: black !important;
+                padding: 24px;
+                box-shadow: none !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+        }
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #94a3b8;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #64748b;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-blue-600 selection:text-white">
+
+    <!-- Notifikasi Toast -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+    <!-- Banner Pengumuman Dinamis -->
+    <div id="announcement-bar" class="bg-blue-900 text-blue-100 text-xs sm:text-sm py-2 px-4 border-b border-blue-800">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+            <div class="flex items-center gap-2 text-center sm:text-left">
+                <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold bg-blue-500/30 text-blue-200 border border-blue-400/30">
+                    INFO TERKINI
+                </span>
+                <span id="announcement-text" class="font-medium">Selamat datang di Portal Resmi Jijuken_Corp — Mitra Terpercaya Pengadaan ATK, Sarana Sekolah, Teknologi & Jasa Service.</span>
+            </div>
+            <button onclick="openEmbedHelperModal()" class="inline-flex items-center gap-1.5 text-xs bg-white/10 hover:bg-white/20 text-white px-3 py-1 rounded-lg transition whitespace-nowrap">
+                <i data-lucide="code-2" class="w-3.5 h-3.5"></i>
+                Panduan & Salin ke Google Sites
+            </button>
+        </div>
+    </div>
+
+    <!-- Navbar Utama -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16 sm:h-20">
+                <a href="#beranda" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-slate-900 via-blue-900 to-blue-600 flex items-center justify-center text-white shadow-md group-hover:scale-105 transition-transform">
+                        <i data-lucide="network" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <span class="text-lg sm:text-xl font-extrabold tracking-tight text-slate-900">Jijuken<span class="text-blue-600">_Corp</span></span>
+                        </div>
+                        <p class="text-[11px] sm:text-xs font-medium tracking-wider uppercase text-slate-500">We Are Connecting</p>
+                    </div>
+                </a>
+
+                <nav class="hidden md:flex items-center gap-1 lg:gap-2">
+                    <a href="#beranda" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-blue-600 hover:bg-slate-100 transition">Beranda</a>
+                    <a href="#layanan" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-blue-600 hover:bg-slate-100 transition">Layanan Utama</a>
+                    <a href="#portal-kerja" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-blue-600 hover:bg-slate-100 transition">Aplikasi Kerja</a>
+                    <a href="#kontak" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-blue-600 hover:bg-slate-100 transition">Hubungi Kami</a>
+                </nav>
+
+                <div class="flex items-center gap-2">
+                    <a href="https://siplah.tokoladang.co.id/official-store/jijukenwarung.63656" target="_blank" rel="noopener noreferrer" class="siplah-dynamic-link inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-bold bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 transition">
+                        <i data-lucide="shopping-bag" class="w-4 h-4 text-emerald-600"></i>
+                        <span class="hidden sm:inline">Katalog SIPLAH</span>
+                        <span class="sm:hidden">SIPLAH</span>
+                    </a>
+                    <button onclick="openAdminModal()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-200 transition">
+                        <i data-lucide="shield-check" class="w-4 h-4 text-blue-600"></i>
+                        <span class="hidden md:inline">Mode Admin</span>
+                    </button>
+                    <a href="#portal-kerja" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-blue-600 hover:bg-blue-700 text-white shadow-sm transition">
+                        <i data-lucide="layout-grid" class="w-4 h-4"></i>
+                        <span class="hidden sm:inline">Buka Aplikasi</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section id="beranda" class="relative overflow-hidden bg-slate-900 text-white">
+        <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1920&q=80"
+             alt="Jaringan Teknologi & Konektivitas Jijuken_Corp"
+             onerror="this.style.display='none'"
+             class="absolute inset-0 w-full h-full object-cover object-center opacity-30 mix-blend-luminosity pointer-events-none">
+        <div class="absolute inset-0 bg-gradient-to-br from-slate-950/95 via-slate-900/90 to-blue-950/85 pointer-events-none"></div>
+
+        <div class="absolute inset-0 opacity-20 pointer-events-none">
+            <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-blue-500 blur-3xl"></div>
+            <div class="absolute bottom-0 left-10 w-80 h-80 rounded-full bg-cyan-400 blur-3xl"></div>
+        </div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-500/20 border border-blue-400/30 text-blue-200 text-xs sm:text-sm font-semibold">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                        Mitra Resmi Pengadaan Sekolah (SIPLAH) & Korporasi
+                    </div>
+                    <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">
+                        Jijuken<span class="text-blue-400">_Corp</span>
+                        <span class="block text-xl sm:text-3xl font-semibold text-slate-300 mt-2">
+                            “We Are Connecting”
+                        </span>
+                    </h1>
+                    <p class="text-slate-300 text-base sm:text-lg max-w-2xl leading-relaxed">
+                        Menghubungkan kebutuhan operasional bisnis dan institusi pendidikan Anda melalui layanan <strong>Teknologi Informasi</strong>, <strong>Pengadaan ATK Terpadu</strong>, <strong>Jasa Service Profesional</strong>, serta <strong>Pengadaan Sarana & Barang Sekolah</strong> yang cepat, transparan, dan terpercaya.
+                    </p>
+                    <div class="flex flex-wrap gap-3 pt-2">
+                        <a href="https://siplah.tokoladang.co.id/official-store/jijukenwarung.63656" target="_blank" rel="noopener noreferrer" class="siplah-dynamic-link inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold shadow-lg shadow-emerald-950/50 border border-emerald-400/30 transition transform hover:-translate-y-0.5">
+                            <i data-lucide="store" class="w-5 h-5"></i>
+                            <span class="siplah-label-text">Kunjungi Katalog Resmi SIPLAH</span>
+                            <i data-lucide="external-link" class="w-4 h-4 opacity-80"></i>
+                        </a>
+                        <a href="#portal-kerja" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-semibold shadow-lg shadow-blue-900/40 transition">
+                            <i data-lucide="cpu" class="w-5 h-5"></i>
+                            Portal Aplikasi Kerja
+                        </a>
+                        <a href="#layanan" class="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold border border-white/20 backdrop-blur-sm transition">
+                            <i data-lucide="briefcase" class="w-5 h-5 text-blue-300"></i>
+                            Layanan Kami
+                        </a>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-5">
+                    <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl overflow-hidden shadow-2xl">
+                        <div class="relative h-36 bg-gradient-to-r from-blue-900 to-slate-900 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=900&q=80"
+                                 alt="Workspace & Ekosistem Jijuken_Corp"
+                                 onerror="this.style.display='none'"
+                                 class="w-full h-full object-cover opacity-55">
+                            <div class="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/40 to-transparent"></div>
+                            <div class="absolute bottom-3 left-5 right-5 flex items-center justify-between">
+                                <span class="text-xs font-bold text-blue-200 uppercase tracking-wider">Ekosistem Jijuken_Corp</span>
+                                <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-emerald-500/30 border border-emerald-400/40 text-emerald-200 font-semibold">Terhubung SIPLAH</span>
+                            </div>
+                        </div>
+
+                        <div class="p-5 space-y-4">
+                            <div class="grid grid-cols-2 gap-3">
+                                <div class="p-3.5 rounded-xl bg-slate-900/70 border border-white/10">
+                                    <i data-lucide="monitor-smartphone" class="w-5 h-5 text-blue-400 mb-1.5"></i>
+                                    <div class="font-bold text-sm">Teknologi & IT</div>
+                                    <div class="text-xs text-slate-400 mt-0.5">Hardware, jaringan & sistem</div>
+                                </div>
+                                <div class="p-3.5 rounded-xl bg-slate-900/70 border border-white/10">
+                                    <i data-lucide="pen-tool" class="w-5 h-5 text-cyan-400 mb-1.5"></i>
+                                    <div class="font-bold text-sm">Pengadaan ATK</div>
+                                    <div class="text-xs text-slate-400 mt-0.5">Suplai kantor rutin & grosir</div>
+                                </div>
+                                <div class="p-3.5 rounded-xl bg-slate-900/70 border border-white/10">
+                                    <i data-lucide="wrench" class="w-5 h-5 text-amber-400 mb-1.5"></i>
+                                    <div class="font-bold text-sm">Jasa Service</div>
+                                    <div class="text-xs text-slate-400 mt-0.5">Perawatan & perbaikan teknis</div>
+                                </div>
+                                <div class="p-3.5 rounded-xl bg-slate-900/70 border border-white/10">
+                                    <i data-lucide="graduation-cap" class="w-5 h-5 text-emerald-400 mb-1.5"></i>
+                                    <div class="font-bold text-sm">Sarana Sekolah</div>
+                                    <div class="text-xs text-slate-400 mt-0.5">Pengadaan lengkap BOS/BOP</div>
+                                </div>
+                            </div>
+                            <div class="pt-1 flex flex-col sm:flex-row gap-2">
+                                <a href="https://siplah.tokoladang.co.id/official-store/jijukenwarung.63656" target="_blank" rel="noopener noreferrer" class="siplah-dynamic-link flex-1 py-2.5 px-3 rounded-xl bg-emerald-600/90 hover:bg-emerald-500 text-white text-xs font-bold flex items-center justify-center gap-1.5 transition">
+                                    <i data-lucide="shopping-bag" class="w-3.5 h-3.5"></i>
+                                    Belanja via SIPLAH
+                                </a>
+                                <button onclick="openEmbedHelperModal()" class="flex-1 py-2.5 px-3 rounded-xl bg-slate-900 hover:bg-slate-950 text-blue-300 text-xs font-semibold border border-blue-500/30 flex items-center justify-center gap-1.5 transition">
+                                    <i data-lucide="code-2" class="w-3.5 h-3.5"></i>
+                                    Sematkan Google Sites
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BANNER PORTAL SIPLAH SEKOLAH -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-7 relative z-20">
+        <div class="bg-gradient-to-r from-emerald-700 via-teal-700 to-blue-800 rounded-2xl p-5 sm:p-6 shadow-xl border border-emerald-500/30 text-white flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4">
+            <div class="flex items-start sm:items-center gap-4">
+                <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-white/15 backdrop-blur-sm border border-white/25 flex items-center justify-center shrink-0">
+                    <i data-lucide="store" class="w-7 h-7 text-emerald-200"></i>
+                </div>
+                <div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-white text-emerald-800">Mitra SIPLAH Resmi</span>
+                        <span class="text-xs text-emerald-100 font-medium">Mendukung Transaksi Dana BOS / BOP & SPJ Sekolah</span>
+                    </div>
+                    <h3 class="text-base sm:text-xl font-extrabold mt-1">Belanja Pengadaan Barang & Jasa Sekolah Lebih Mudah di Katalog SIPLAH Jijuken_Corp</h3>
+                    <p class="text-xs sm:text-sm text-emerald-100/90 mt-0.5">Klik tombol di samping untuk langsung menuju etalase toko resmi kami di sistem SIPLAH.</p>
+                </div>
+            </div>
+            <div class="flex flex-wrap items-center gap-2.5 w-full lg:w-auto justify-end">
+                <a href="https://siplah.tokoladang.co.id/official-store/jijukenwarung.63656" target="_blank" rel="noopener noreferrer" class="siplah-dynamic-link flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-white hover:bg-emerald-50 text-emerald-900 font-extrabold text-xs sm:text-sm shadow-md transition">
+                    <i data-lucide="external-link" class="w-4 h-4 text-emerald-700"></i>
+                    <span class="siplah-label-text">Kunjungi Katalog Resmi SIPLAH</span>
+                </a>
+                <button onclick="openAdminModal()" title="Ubah URL Toko SIPLAH di Mode Admin" class="px-3.5 py-3 rounded-xl bg-black/25 hover:bg-black/40 text-white text-xs font-semibold border border-white/20 transition flex items-center gap-1.5">
+                    <i data-lucide="settings" class="w-4 h-4"></i>
+                    <span>Edit Link</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEKSI 2: LAYANAN UTAMA -->
+    <section id="layanan" class="py-16 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-12">
+            <span class="text-xs font-bold uppercase tracking-widest text-blue-600 bg-blue-50 px-3 py-1 rounded-full border border-blue-100">Bidang Usaha Kami</span>
+            <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 mt-3">4 Pilar Layanan Utama Jijuken_Corp</h2>
+            <p class="text-slate-600 mt-3 text-sm sm:text-base">
+                Kami hadir sebagai mitra satu pintu (<em>one-stop solution</em>) untuk menunjang kelancaran operasional instansi, perusahaan, dan satuan pendidikan.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all flex flex-col justify-between group">
+                <div>
+                    <div class="relative h-44 bg-gradient-to-br from-blue-600 to-indigo-900 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=80"
+                             alt="Solusi Teknologi & IT Jijuken_Corp"
+                             onerror="this.style.display='none'"
+                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-900/80 via-slate-900/20 to-transparent"></div>
+                        <div class="absolute bottom-3 left-4 flex items-center gap-2">
+                            <div class="w-9 h-9 rounded-xl bg-blue-600 text-white flex items-center justify-center shadow-md border border-blue-400/40">
+                                <i data-lucide="server" class="w-5 h-5"></i>
+                            </div>
+                            <span class="text-xs font-bold text-white bg-black/40 backdrop-blur-sm px-2.5 py-1 rounded-lg">Teknologi & IT</span>
+                        </div>
+                    </div>
+                    <div class="p-6 pb-2">
+                        <h3 class="text-lg font-bold text-slate-900">Solusi Teknologi & IT</h3>
+                        <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+                            Pengadaan perangkat komputer, laptop, proyektor, jaringan internet/LAN, CCTV, serta pengembangan sistem digitalisasi instansi.
+                        </p>
+                        <ul class="mt-4 space-y-2 text-xs text-slate-600">
+                            <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-blue-600 shrink-0"></i> Perangkat Keras & Lunak</li>
+                            <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-blue-600 shrink-0"></i> Instalasi Jaringan & Server</li>
+                            <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-blue-600 shrink-0"></i> Digitalisasi & Smart Classroom</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="p-6 pt-4">
+                    <button onclick="requestQuoteForCategory('Solusi Teknologi & IT')" class="w-full py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-blue-600 text-white text-sm font-semibold transition flex items-center justify-center gap-2">
+                        <i data-lucide="file-text" class="w-4 h-4"></i>
+                        Minta Penawaran
+                    </button>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all flex flex-col justify-between group">
+                <div>
+                    <div class="relative h-44 bg-gradient-to-br from-cyan-600 to-teal-900 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1586281380349-632531db7ed4?auto=format&fit=crop&w=800&q=80"
+                             alt="Pengadaan ATK Terpadu Jijuken_Corp"
+                             onerror="this.style.display='none'"
+                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-900/80 via-slate-900/20 to-transparent"></div>
+                        <div class="absolute bottom-3 left-4 flex items-center gap-2">
+                            <div class="w-9 h-9 rounded-xl bg-cyan-600 text-white flex items-center justify-center shadow-md border border-cyan-400/40">
+                                <i data-lucide="clipboard-list" class="w-5 h-5"></i>
+                            </div>
+                            <span class="text-xs font-bold text-white bg-black/40 backdrop-blur-sm px-2.5 py-1 rounded-lg">Pengadaan ATK</span>
+                        </div>
+                    </div>
+                    <div class="p-6 pb-2">
+                        <h3 class="text-lg font-bold text-slate-900">Pengadaan ATK Terpadu</h3>
+                        <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+                            Distribusi lengkap Alat Tulis Kantor, kertas HVS, tinta/toner printer, map arsip, dan perlengkapan administrasi harian dengan harga kompetitif.
+                        </p>
+                        <ul class="mt-4 space-y-2 text-xs text-slate-600">
+                            <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-cyan-600 shrink-0"></i> Kertas, Tinta & Toner Asli</li>
+                            <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-cyan-600 shrink-0"></i> Perlengkapan Arsip & Kantor</li>
+                            <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-cyan-600 shrink-0"></i> Kontrak Suplai Bulanan</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="p-6 pt-4">
+                    <button onclick="requestQuoteForCategory('Pengadaan ATK Terpadu')" class="w-full py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-blue-600 text-white text-sm font-semibold transition flex items-center justify-center gap-2">
+                        <i data-lucide="file-text" class="w-4 h-4"></i>
+                        Minta Penawaran
+                    </button>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all flex flex-col justify-between group">
+                <div>
+                    <div class="relative h-44 bg-gradient-to-br from-amber-600 to-orange-900 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1581092921461-eab62e97a780?auto=format&fit=crop&w=800&q=80"
+                             alt="Jasa Service & Maintenance Jijuken_Corp"
+                             onerror="this.style.display='none'"
+                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-900/80 via-slate-900/20 to-transparent"></div>
+                        <div class="absolute bottom-3 left-4 flex items-center gap-2">
+                            <div class="w-9 h-9 rounded-xl bg-amber-600 text-white flex items-center justify-center shadow-md border border-amber-400/40">
+                                <i data-lucide="wrench" class="w-5 h-5"></i>
+                            </div>
+                            <span class="text-xs font-bold text-white bg-black/40 backdrop-blur-sm px-2.5 py-1 rounded-lg">Jasa Service</span>
+                        </div>
+                    </div>
+                    <div class="p-6 pb-2">
+                        <h3 class="text-lg font-bold text-slate-900">Jasa Service & Maintenance</h3>
+                        <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+                            Layanan perbaikan dan perawatan berkala untuk komputer, laptop, printer, proyektor, mesin fotokopi, hingga infrastruktur jaringan kantor.
+                        </p>
+                        <ul class="mt-4 space-y-2 text-xs text-slate-600">
+                            <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-amber-600 shrink-0"></i> Teknisi Responsif & Bergaransi</li>
+                            <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-amber-600 shrink-0"></i> Kunjungan On-Site / Bengkel</li>
+                            <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-amber-600 shrink-0"></i> Pelacakan Tiket Real-Time</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="p-6 pt-4">
+                    <button onclick="requestQuoteForCategory('Jasa Service & Maintenance')" class="w-full py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-blue-600 text-white text-sm font-semibold transition flex items-center justify-center gap-2">
+                        <i data-lucide="file-text" class="w-4 h-4"></i>
+                        Minta Penawaran
+                    </button>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all flex flex-col justify-between group">
+                <div>
+                    <div class="relative h-44 bg-gradient-to-br from-emerald-600 to-teal-950 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=800&q=80"
+                             alt="Pengadaan Sarana & Barang Sekolah Jijuken_Corp"
+                             onerror="this.style.display='none'"
+                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-900/80 via-slate-900/20 to-transparent"></div>
+                        <div class="absolute bottom-3 left-4 flex items-center gap-2">
+                            <div class="w-9 h-9 rounded-xl bg-emerald-600 text-white flex items-center justify-center shadow-md border border-emerald-400/40">
+                                <i data-lucide="school" class="w-5 h-5"></i>
+                            </div>
+                            <span class="text-xs font-bold text-white bg-black/40 backdrop-blur-sm px-2.5 py-1 rounded-lg">Sarana Sekolah</span>
+                        </div>
+                    </div>
+                    <div class="p-6 pb-2">
+                        <h3 class="text-lg font-bold text-slate-900">Pengadaan Sarana & Barang Sekolah</h3>
+                        <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+                            Penyediaan segala kebutuhan sekolah: meubelair kelas, alat peraga edukatif, perlengkapan laboratorium, olahraga, buku, hingga sarana BOS/BOP.
+                        </p>
+                        <ul class="mt-4 space-y-2 text-xs text-slate-600">
+                            <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 shrink-0"></i> Meubelair & Alat Peraga</li>
+                            <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 shrink-0"></i> Peralatan Lab & Olahraga</li>
+                            <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 shrink-0"></i> Kelengkapan Dokumen SPJ</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="p-6 pt-4 space-y-2">
+                    <a href="https://siplah.tokoladang.co.id/official-store/jijukenwarung.63656" target="_blank" rel="noopener noreferrer" class="siplah-dynamic-link w-full py-2 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition flex items-center justify-center gap-1.5">
+                        <i data-lucide="store" class="w-3.5 h-3.5"></i>
+                        Lihat di Katalog SIPLAH
+                    </a>
+                    <button onclick="requestQuoteForCategory('Pengadaan Sarana & Barang Sekolah')" class="w-full py-2 px-4 rounded-xl bg-slate-900 hover:bg-blue-600 text-white text-xs font-semibold transition flex items-center justify-center gap-1.5">
+                        <i data-lucide="file-text" class="w-3.5 h-3.5"></i>
+                        Minta Penawaran RAB
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEKSI 3: PORTAL APLIKASI KERJA TERINTEGRASI -->
+    <section id="portal-kerja" class="py-16 bg-slate-100 border-y border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-widest text-blue-700 bg-blue-100 px-3 py-1 rounded-full">Workspace Terpadu</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-2">Portal Aplikasi Kerja Jijuken_Corp</h2>
+                    <p class="text-slate-600 text-sm sm:text-base mt-1">
+                        Gunakan modul di bawah ini langsung di dalam Google Sites untuk mempercepat administrasi penawaran, service, dan pencarian stok barang.
+                    </p>
+                </div>
+                <div class="text-xs text-slate-500 bg-white px-3.5 py-2 rounded-xl border border-slate-200 flex items-center gap-2">
+                    <i data-lucide="database" class="w-4 h-4 text-emerald-600"></i>
+                    <span>Penyimpanan Lokal Otomatis Aktif</span>
+                </div>
+            </div>
+
+            <div class="flex flex-wrap gap-2 mb-6 bg-white p-2 rounded-2xl border border-slate-200 shadow-sm">
+                <button onclick="switchAppTab('rab')" id="tab-btn-rab" class="app-tab-btn flex-1 min-w-[200px] flex items-center justify-center gap-2 py-3 px-4 rounded-xl text-sm font-bold transition bg-blue-600 text-white shadow-sm">
+                    <i data-lucide="calculator" class="w-4 h-4"></i>
+                    1. Generator Penawaran / RAB
+                </button>
+                <button onclick="switchAppTab('service')" id="tab-btn-service" class="app-tab-btn flex-1 min-w-[200px] flex items-center justify-center gap-2 py-3 px-4 rounded-xl text-sm font-bold transition text-slate-600 hover:bg-slate-100">
+                    <i data-lucide="ticket" class="w-4 h-4"></i>
+                    2. Tiket & Pelacakan Service
+                </button>
+                <button onclick="switchAppTab('katalog')" id="tab-btn-katalog" class="app-tab-btn flex-1 min-w-[200px] flex items-center justify-center gap-2 py-3 px-4 rounded-xl text-sm font-bold transition text-slate-600 hover:bg-slate-100">
+                    <i data-lucide="package-search" class="w-4 h-4"></i>
+                    3. Katalog ATK & Barang Sekolah
+                </button>
+            </div>
+
+            <!-- PANEL A: GENERATOR PENAWARAN HARGA / RAB -->
+            <div id="panel-rab" class="app-panel bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                <div class="p-6 border-b border-slate-100 bg-slate-50/70 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                        <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+                            <i data-lucide="file-spreadsheet" class="w-5 h-5 text-blue-600"></i>
+                            Generator Penawaran Harga & RAB Cepat
+                        </h3>
+                        <p class="text-xs sm:text-sm text-slate-500">Susun estimasi Rencana Anggaran Biaya (RAB) klien/sekolah secara instan dan cetak dokumennya.</p>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="resetRabForm()" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 transition flex items-center gap-1.5">
+                            <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> Reset Form
+                        </button>
+                        <button onclick="saveRabHistory()" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white transition flex items-center gap-1.5">
+                            <i data-lucide="save" class="w-3.5 h-3.5"></i> Simpan Ringkasan
+                        </button>
+                        <button onclick="window.print()" class="px-4 py-2 rounded-xl text-xs font-semibold bg-blue-600 hover:bg-blue-700 text-white shadow-sm transition flex items-center gap-1.5">
+                            <i data-lucide="printer" class="w-3.5 h-3.5"></i> Cetak / Simpan PDF
+                        </button>
+                    </div>
+                </div>
+
+                <div class="p-6 grid grid-cols-1 lg:grid-cols-12 gap-8">
+                    <div class="lg:col-span-5 space-y-5">
+                        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-3">
+                            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500">Informasi Tujuan Penawaran</h4>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1">Nama Klien / Sekolah / Instansi</label>
+                                <input type="text" id="rab-client-name" oninput="renderRabPreview()" placeholder="Contoh: SMP Negeri 1 Nusantara / PT Maju Jaya" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none">
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-700 mb-1">Kategori Layanan</label>
+                                    <select id="rab-category" onchange="renderRabPreview()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white focus:ring-2 focus:ring-blue-500 outline-none">
+                                        <option value="Pengadaan Sarana & Barang Sekolah">Pengadaan Sarana & Barang Sekolah</option>
+                                        <option value="Pengadaan ATK Terpadu">Pengadaan ATK Terpadu</option>
+                                        <option value="Solusi Teknologi & IT">Solusi Teknologi & IT</option>
+                                        <option value="Jasa Service & Maintenance">Jasa Service & Maintenance</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-700 mb-1">Opsi Pajak (PPN 11%)</label>
+                                    <select id="rab-tax-mode" onchange="renderRabPreview()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white focus:ring-2 focus:ring-blue-500 outline-none">
+                                        <option value="include">Tambahkan PPN 11%</option>
+                                        <option value="none">Tanpa PPN (Non-PKP / Neto)</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="p-4 rounded-xl bg-blue-50/50 border border-blue-100 space-y-3">
+                            <h4 class="text-xs font-bold uppercase tracking-wider text-blue-800">Tambah Item Barang / Jasa</h4>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1">Nama Barang atau Jasa</label>
+                                <input type="text" id="rab-item-name" placeholder="Contoh: Kertas HVS A4 80gr / Instalasi Jaringan Lab" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white focus:ring-2 focus:ring-blue-500 outline-none">
+                            </div>
+                            <div class="grid grid-cols-3 gap-2">
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-700 mb-1">Jumlah</label>
+                                    <input type="number" id="rab-item-qty" value="1" min="1" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white focus:ring-2 focus:ring-blue-500 outline-none">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-700 mb-1">Satuan</label>
+                                    <input type="text" id="rab-item-unit" value="Unit" placeholder="Rim/Unit/Paket" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white focus:ring-2 focus:ring-blue-500 outline-none">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-700 mb-1">Harga Satuan (Rp)</label>
+                                    <input type="number" id="rab-item-price" placeholder="55000" min="0" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white focus:ring-2 focus:ring-blue-500 outline-none">
+                                </div>
+                            </div>
+                            <button onclick="addRabItem()" class="w-full py-2.5 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold transition flex items-center justify-center gap-2 shadow-sm">
+                                <i data-lucide="plus-circle" class="w-4 h-4"></i>
+                                Tambahkan ke Daftar RAB
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-7">
+                        <div id="printable-rab-area" class="bg-white rounded-2xl border border-slate-200 p-6 shadow-inner">
+                            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center border-b-2 border-slate-900 pb-4 mb-4 gap-3">
+                                <div>
+                                    <div class="text-xl font-extrabold text-slate-900">Jijuken<span class="text-blue-600">_Corp</span></div>
+                                    <div class="text-xs font-semibold text-slate-500 tracking-wider uppercase">We Are Connecting</div>
+                                    <div class="text-xs text-slate-500 mt-1">Teknologi • Pengadaan ATK • Jasa Service • Sarana Sekolah</div>
+                                </div>
+                                <div class="sm:text-right">
+                                    <span class="inline-block px-2.5 py-1 rounded-md bg-slate-900 text-white text-xs font-bold uppercase tracking-wider">Surat Penawaran / RAB</span>
+                                    <div class="text-xs text-slate-500 mt-1" id="rab-doc-date">Tanggal: -</div>
+                                    <div class="text-xs font-mono text-slate-600" id="rab-doc-no">No: JJK/RAB/2026/001</div>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs mb-4 bg-slate-50 p-3 rounded-xl border border-slate-100">
+                                <div>
+                                    <span class="text-slate-500">Kepada Yth:</span>
+                                    <div class="font-bold text-slate-900 text-sm" id="preview-client-name">Instansi / Sekolah Tujuan</div>
+                                </div>
+                                <div class="sm:text-right">
+                                    <span class="text-slate-500">Bidang Layanan:</span>
+                                    <div class="font-semibold text-blue-700" id="preview-category">Pengadaan Sarana & Barang Sekolah</div>
+                                </div>
+                            </div>
+
+                            <div class="overflow-x-auto">
+                                <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                                    <thead>
+                                        <tr class="border-b border-slate-300 bg-slate-100 text-slate-700">
+                                            <th class="py-2.5 px-3 font-bold">No</th>
+                                            <th class="py-2.5 px-3 font-bold">Uraian Barang / Jasa</th>
+                                            <th class="py-2.5 px-3 font-bold text-center">Vol</th>
+                                            <th class="py-2.5 px-3 font-bold text-right">Harga Satuan</th>
+                                            <th class="py-2.5 px-3 font-bold text-right">Jumlah</th>
+                                            <th class="py-2.5 px-2 text-center no-print">Aksi</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="rab-items-tbody" class="divide-y divide-slate-200"></tbody>
+                                </table>
+                            </div>
+
+                            <div class="mt-4 pt-4 border-t border-slate-200 flex flex-col items-end space-y-1.5 text-sm">
+                                <div class="flex justify-between w-full sm:w-72 text-slate-600">
+                                    <span>Subtotal:</span>
+                                    <span class="font-semibold" id="rab-subtotal">Rp 0</span>
+                                </div>
+                                <div class="flex justify-between w-full sm:w-72 text-slate-600" id="rab-tax-row">
+                                    <span>PPN (11%):</span>
+                                    <span class="font-semibold" id="rab-tax">Rp 0</span>
+                                </div>
+                                <div class="flex justify-between w-full sm:w-72 text-base font-extrabold text-slate-900 pt-2 border-t border-slate-300">
+                                    <span>Total Estimasi:</span>
+                                    <span class="text-blue-700" id="rab-grand-total">Rp 0</span>
+                                </div>
+                            </div>
+
+                            <div class="mt-6 pt-3 border-t border-dashed border-slate-200 flex justify-between items-center text-[11px] text-slate-500">
+                                <span>Dokumen dibuat melalui Portal Resmi Jijuken_Corp.</span>
+                                <span class="font-semibold text-slate-700">Hormat Kami, Tim Jijuken_Corp</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PANEL B: TIKET & PELACAKAN JASA SERVICE -->
+            <div id="panel-service" class="app-panel hidden bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                <div class="p-6 border-b border-slate-100 bg-slate-50/70 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                        <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+                            <i data-lucide="wrench" class="w-5 h-5 text-amber-600"></i>
+                            Sistem Tiket & Pelacakan Jasa Service
+                        </h3>
+                        <p class="text-xs sm:text-sm text-slate-500">Catat penerimaan unit service dari pelanggan/sekolah dan perbarui status pengerjaannya secara langsung.</p>
+                    </div>
+                    <div class="flex items-center gap-2 text-xs font-semibold">
+                        <span class="px-3 py-1.5 rounded-xl bg-amber-50 text-amber-700 border border-amber-200" id="service-count-badge">0 Tiket Aktif</span>
+                    </div>
+                </div>
+
+                <div class="p-6 grid grid-cols-1 lg:grid-cols-12 gap-8">
+                    <form onsubmit="createServiceTicket(event)" class="lg:col-span-4 space-y-4 bg-slate-50 p-5 rounded-2xl border border-slate-200 h-fit">
+                        <h4 class="text-xs font-bold uppercase tracking-wider text-slate-600">Buat Tiket Service Baru</h4>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Nama Pelanggan / Sekolah *</label>
+                            <input type="text" id="srv-customer" required placeholder="Contoh: SDN 02 Harapan / Bpk. Hendra" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white focus:ring-2 focus:ring-blue-500 outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">No. WhatsApp / Kontak</label>
+                            <input type="text" id="srv-phone" placeholder="+62 851-7160-4232" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white focus:ring-2 focus:ring-blue-500 outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Jenis Perangkat *</label>
+                            <select id="srv-device" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white focus:ring-2 focus:ring-blue-500 outline-none">
+                                <option value="Laptop / PC Desktop">Laptop / PC Desktop</option>
+                                <option value="Printer / Scanner">Printer / Scanner</option>
+                                <option value="Proyektor / Smartboard">Proyektor / Smartboard</option>
+                                <option value="Jaringan LAN / Wi-Fi / CCTV">Jaringan LAN / Wi-Fi / CCTV</option>
+                                <option value="Perangkat Kantor / Sekolah Lainnya">Perangkat Kantor / Sekolah Lainnya</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Detail Kerusakan / Keluhan *</label>
+                            <textarea id="srv-issue" rows="3" required placeholder="Jelaskan kendala perangkat secara singkat..." class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white focus:ring-2 focus:ring-blue-500 outline-none"></textarea>
+                        </div>
+                        <button type="submit" class="w-full py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-blue-600 text-white text-sm font-semibold transition flex items-center justify-center gap-2 shadow-sm">
+                            <i data-lucide="plus" class="w-4 h-4"></i>
+                            Daftarkan Tiket Service
+                        </button>
+                    </form>
+
+                    <div class="lg:col-span-8 space-y-4">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                            <div class="relative flex-1">
+                                <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                                <input type="text" id="srv-search" oninput="renderServiceTickets()" placeholder="Cari kode tiket, nama sekolah/klien, atau perangkat..." class="w-full pl-10 pr-4 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-blue-500 outline-none">
+                            </div>
+                            <select id="srv-filter-status" onchange="renderServiceTickets()" class="px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white focus:ring-2 focus:ring-blue-500 outline-none">
+                                <option value="ALL">Semua Status</option>
+                                <option value="Antrean Pengecekan">Antrean Pengecekan</option>
+                                <option value="Dalam Pengerjaan">Dalam Pengerjaan</option>
+                                <option value="Menunggu Sparepart">Menunggu Sparepart</option>
+                                <option value="Selesai / Siap Diambil">Selesai / Siap Diambil</option>
+                            </select>
+                        </div>
+
+                        <div id="service-tickets-list" class="space-y-3"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PANEL C: KATALOG CEPAT -->
+            <div id="panel-katalog" class="app-panel hidden bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                <div class="p-6 border-b border-slate-100 bg-slate-50/70 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                        <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+                            <i data-lucide="boxes" class="w-5 h-5 text-emerald-600"></i>
+                            Katalog Cepat ATK, Teknologi & Barang Sekolah
+                        </h3>
+                        <p class="text-xs sm:text-sm text-slate-500">Cari item kebutuhan Anda, masukkan ke RAB, atau klik <strong>Katalog Resmi SIPLAH</strong> untuk transaksi sekolah.</p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <a href="https://siplah.tokoladang.co.id/official-store/jijukenwarung.63656" target="_blank" rel="noopener noreferrer" class="siplah-dynamic-link px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition flex items-center gap-1.5">
+                            <i data-lucide="store" class="w-3.5 h-3.5"></i>
+                            <span class="siplah-label-text">Kunjungi Katalog Resmi SIPLAH</span>
+                            <i data-lucide="external-link" class="w-3 h-3"></i>
+                        </a>
+                        <button onclick="openAdminModal()" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-900 hover:bg-slate-800 text-white transition flex items-center gap-1.5">
+                            <i data-lucide="plus-square" class="w-3.5 h-3.5"></i> Kelola Item / Link
+                        </button>
+                    </div>
+                </div>
+
+                <div class="p-6 space-y-6">
+                    <div class="flex flex-col md:flex-row gap-3">
+                        <div class="relative flex-1">
+                            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                            <input type="text" id="catalog-search" oninput="renderCatalog()" placeholder="Ketik nama barang (misal: Kertas HVS, Meja Siswa, Proyektor, Tinta Epson)..." class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-blue-500 outline-none">
+                        </div>
+                        <div class="flex flex-wrap gap-2" id="catalog-category-filters">
+                            <button onclick="setCatalogCategory('ALL')" data-cat="ALL" class="cat-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-blue-600 text-white transition">Semua</button>
+                            <button onclick="setCatalogCategory('ATK')" data-cat="ATK" class="cat-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">ATK Kantor</button>
+                            <button onclick="setCatalogCategory('Sekolah')" data-cat="Sekolah" class="cat-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Sarana Sekolah</button>
+                            <button onclick="setCatalogCategory('Teknologi')" data-cat="Teknologi" class="cat-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Teknologi & IT</button>
+                            <button onclick="setCatalogCategory('Service')" data-cat="Service" class="cat-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Paket Service</button>
+                        </div>
+                    </div>
+
+                    <div id="catalog-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEKSI 4: KONTAK & FOOTER -->
+    <footer id="kontak" class="bg-slate-900 text-slate-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+                <div class="space-y-3">
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-9 h-9 rounded-xl bg-blue-600 flex items-center justify-center text-white">
+                            <i data-lucide="network" class="w-5 h-5"></i>
+                        </div>
+                        <span class="text-xl font-extrabold text-white">Jijuken<span class="text-blue-400">_Corp</span></span>
+                    </div>
+                    <p class="text-xs font-semibold uppercase tracking-widest text-blue-400">We Are Connecting</p>
+                    <p class="text-sm text-slate-400 leading-relaxed">
+                        Mitra profesional dalam pengadaan Alat Tulis Kantor (ATK), sarana & prasarana sekolah, solusi teknologi informasi, serta jasa perbaikan & perawatan perangkat.
+                    </p>
+                </div>
+
+                <div class="space-y-3">
+                    <h4 class="text-sm font-bold uppercase tracking-wider text-white">Layanan & Operasional</h4>
+                    <ul class="space-y-2 text-sm text-slate-400">
+                        <li class="flex items-center gap-2"><i data-lucide="clock" class="w-4 h-4 text-blue-400"></i> Senin – Sabtu: 08.00 – 17.00 WIB</li>
+                        <li class="flex items-center gap-2"><i data-lucide="mail" class="w-4 h-4 text-blue-400"></i> <span id="footer-email-text">admin@jijukencorp.co.id</span></li>
+                        <li class="flex items-center gap-2"><i data-lucide="phone" class="w-4 h-4 text-blue-400"></i> <span id="footer-phone-text">+62 851-7160-4232</span> (Layanan Cepat)</li>
+                        <li class="flex items-center gap-2">
+                            <i data-lucide="store" class="w-4 h-4 text-emerald-400"></i>
+                            <a href="https://siplah.tokoladang.co.id/official-store/jijukenwarung.63656" target="_blank" rel="noopener noreferrer" class="siplah-dynamic-link text-emerald-400 hover:underline font-medium">Kunjungi Toko Resmi di SIPLAH &rarr;</a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="space-y-3">
+                    <h4 class="text-sm font-bold uppercase tracking-wider text-white">Integrasi Google Sites</h4>
+                    <p class="text-xs text-slate-400 leading-relaxed">
+                        Halaman web dan portal kerja ini dirancang khusus agar dapat disematkan langsung ke halaman Google Sites perusahaan Anda tanpa memerlukan server tambahan.
+                    </p>
+                    <button onclick="openEmbedHelperModal()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold transition">
+                        <i data-lucide="copy" class="w-4 h-4"></i>
+                        Salin Kode HTML untuk Google Sites
+                    </button>
+                </div>
+            </div>
+
+            <div class="mt-10 pt-6 border-t border-slate-800 flex flex-col sm:flex-row justify-between items-center gap-3 text-xs text-slate-500">
+                <span>&copy; 2026 Jijuken_Corp — We Are Connecting. Hak Cipta Dilindungi.</span>
+                <span>Portal Terintegrasi v1.2</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- MODAL 1: MODE ADMIN -->
+    <div id="admin-modal" class="fixed inset-0 z-50 hidden bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-200">
+            <div class="p-5 border-b border-slate-200 flex items-center justify-between sticky top-0 bg-white z-10">
+                <div class="flex items-center gap-2">
+                    <div class="w-8 h-8 rounded-lg bg-blue-100 text-blue-700 flex items-center justify-center">
+                        <i data-lucide="shield-check" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-slate-900">Panel Kontrol Admin Jijuken_Corp</h3>
+                        <p class="text-xs text-slate-500">Kelola pengumuman perusahaan & katalog produk/jasa</p>
+                    </div>
+                </div>
+                <button onclick="closeAdminModal()" class="p-2 rounded-lg hover:bg-slate-100 text-slate-500">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <div id="admin-pin-screen" class="p-8 text-center space-y-4">
+                <div class="w-14 h-14 rounded-2xl bg-slate-100 text-slate-800 flex items-center justify-center mx-auto">
+                    <i data-lucide="lock" class="w-7 h-7"></i>
+                </div>
+                <div>
+                    <h4 class="text-lg font-bold text-slate-900">Masukkan PIN Admin</h4>
+                    <p class="text-xs text-slate-500 mt-1">Gunakan PIN default <span class="font-mono font-bold text-blue-600 bg-blue-50 px-1.5 py-0.5 rounded">1234</span> untuk mengakses pengaturan.</p>
+                </div>
+                <div class="max-w-xs mx-auto flex gap-2">
+                    <input type="password" id="admin-pin-input" maxlength="8" placeholder="PIN (1234)" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-center font-mono text-lg tracking-widest focus:ring-2 focus:ring-blue-500 outline-none">
+                    <button onclick="verifyAdminPin()" class="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm transition">Masuk</button>
+                </div>
+            </div>
+
+            <div id="admin-dashboard-screen" class="hidden p-6 space-y-6">
+                <div class="p-4 rounded-xl bg-emerald-50/70 border border-emerald-200 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <h4 class="text-xs font-bold uppercase tracking-wider text-emerald-900 flex items-center gap-1.5">
+                            <i data-lucide="store" class="w-4 h-4 text-emerald-700"></i>
+                            1. Pengaturan Link Katalog SIPLAH & Kontak
+                        </h4>
+                        <a href="https://siplah.tokoladang.co.id/official-store/jijukenwarung.63656" target="_blank" rel="noopener noreferrer" id="admin-siplah-test-link" class="text-[11px] font-bold text-emerald-700 hover:underline flex items-center gap-1">
+                            Tes Buka Link <i data-lucide="external-link" class="w-3 h-3"></i>
+                        </a>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div class="sm:col-span-2">
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">URL Toko / Katalog Resmi SIPLAH *</label>
+                            <input type="url" id="admin-siplah-url" placeholder="https://siplah.tokoladang.co.id/official-store/jijukenwarung.63656" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white focus:ring-2 focus:ring-emerald-500 outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Label Tombol SIPLAH</label>
+                            <input type="text" id="admin-siplah-label" placeholder="Kunjungi Katalog Resmi SIPLAH" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white focus:ring-2 focus:ring-emerald-500 outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Nomor Telepon / WhatsApp</label>
+                            <input type="text" id="admin-company-phone" placeholder="+62 851-7160-4232" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white focus:ring-2 focus:ring-emerald-500 outline-none">
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="saveSiplahSettings()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition flex items-center gap-1.5">
+                            <i data-lucide="save" class="w-3.5 h-3.5"></i> Simpan Link SIPLAH & Kontak
+                        </button>
+                        <button onclick="resetSiplahSettings()" class="px-3 py-2 rounded-xl bg-white hover:bg-slate-100 text-slate-600 border border-slate-300 text-xs font-semibold transition">
+                            Reset Default SIPLAH
+                        </button>
+                    </div>
+                </div>
+
+                <div class="p-4 rounded-xl bg-blue-50/60 border border-blue-100 space-y-3">
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-blue-900">2. Ubah Banner Pengumuman Perusahaan</h4>
+                    <div class="flex flex-col sm:flex-row gap-2">
+                        <input type="text" id="admin-announcement-input" class="flex-1 px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white focus:ring-2 focus:ring-blue-500 outline-none">
+                        <button onclick="updateAnnouncement()" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold transition whitespace-nowrap">Simpan Info</button>
+                    </div>
+                </div>
+
+                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-3">
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-slate-700" id="admin-form-title">3. Tambah Item Katalog Baru</h4>
+                    <input type="hidden" id="admin-edit-id">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">Nama Barang / Layanan</label>
+                            <input type="text" id="admin-prod-name" placeholder="Contoh: Paket Meja & Kursi Siswa" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">Kategori</label>
+                            <select id="admin-prod-cat" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white">
+                                <option value="ATK">ATK Kantor</option>
+                                <option value="Sekolah">Sarana Sekolah</option>
+                                <option value="Teknologi">Teknologi & IT</option>
+                                <option value="Service">Paket Service</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">Harga Estimasi (Rp)</label>
+                            <input type="number" id="admin-prod-price" placeholder="450000" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">Satuan</label>
+                            <input type="text" id="admin-prod-unit" placeholder="Set / Rim / Unit" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white">
+                        </div>
+                        <div class="sm:col-span-2">
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">URL Gambar Produk (Opsional)</label>
+                            <input type="url" id="admin-prod-img" placeholder="https://images.unsplash.com/... (Kosongkan untuk gambar otomatis)" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Deskripsi Singkat</label>
+                        <input type="text" id="admin-prod-desc" placeholder="Spesifikasi singkat produk atau layanan..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white">
+                    </div>
+                    <div class="flex gap-2">
+                        <button onclick="saveAdminProduct()" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-blue-600 text-white text-xs font-semibold transition">Simpan ke Katalog</button>
+                        <button onclick="cancelEditProduct()" id="admin-cancel-edit-btn" class="hidden px-4 py-2 rounded-xl bg-slate-200 text-slate-700 text-xs font-semibold">Batal Edit</button>
+                    </div>
+                </div>
+
+                <div class="space-y-2">
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-slate-700">Daftar Item Katalog Saat Ini</h4>
+                    <div id="admin-product-list" class="divide-y divide-slate-200 border border-slate-200 rounded-xl overflow-hidden max-h-60 overflow-y-auto"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 2: PANDUAN & SALIN KODE GOOGLE SITES -->
+    <div id="embed-modal" class="fixed inset-0 z-50 hidden bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-xl w-full shadow-2xl border border-slate-200 overflow-hidden">
+            <div class="p-5 border-b border-slate-200 flex items-center justify-between bg-slate-50">
+                <div class="flex items-center gap-2">
+                    <i data-lucide="globe" class="w-5 h-5 text-blue-600"></i>
+                    <h3 class="font-bold text-slate-900">Cara Memasang ke Google Sites</h3>
+                </div>
+                <button onclick="closeEmbedHelperModal()" class="p-1.5 rounded-lg hover:bg-slate-200 text-slate-500">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <div class="p-6 space-y-4 text-sm text-slate-600">
+                <ol class="space-y-2.5 list-decimal list-inside text-slate-700">
+                    <li>Klik tombol <strong>"Salin Kode HTML Lengkap"</strong> di bawah ini.</li>
+                    <li>Buka halaman <strong>Google Sites</strong> perusahaan Anda (<a href="https://sites.google.com" target="_blank" rel="noopener" class="text-blue-600 underline font-medium">sites.google.com</a>).</li>
+                    <li>Pada menu sebelah kanan, klik <strong>Sisipkan (Insert) &rarr; Sematkan (Embed)</strong>.</li>
+                    <li>Pilih tab <strong>Sematkan kode (Embed Code)</strong>, lalu tempel (Ctrl+V) kode yang sudah disalin.</li>
+                    <li>Klik <strong>Berikutnya &rarr; Sisipkan</strong>, lalu tarik tepi bingkai agar memenuhi lebar halaman Google Sites dan klik <strong>Publikasikan</strong>.</li>
+                </ol>
+
+                <div class="p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-800">
+                    <strong>Tips:</strong> Link SIPLAH (Jijukenwarung) dan nomor HP (+62 851-7160-4232) sudah tertanam di kode ini.
+                </div>
+
+                <div class="flex flex-col sm:flex-row gap-3 pt-2">
+                    <button onclick="copyFullHtmlCode()" class="flex-1 py-3 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-sm transition">
+                        <i data-lucide="copy" class="w-4 h-4"></i>
+                        Salin Kode HTML Lengkap
+                    </button>
+                    <a href="https://sites.google.com/new" target="_blank" rel="noopener" class="py-3 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 transition">
+                        <i data-lucide="external-link" class="w-4 h-4"></i>
+                        Buka Google Sites
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ==========================================
+        // 1. DATA AWAL
+        // ==========================================
+        const DEFAULT_SIPLAH_CONFIG = {
+            url: 'https://siplah.tokoladang.co.id/official-store/jijukenwarung.63656',
+            label: 'Kunjungi Katalog Resmi SIPLAH',
+            phone: '+62 851-7160-4232'
+        };
+
+        const CATEGORY_FALLBACK_IMAGES = {
+            'ATK': 'https://images.unsplash.com/photo-1586281380349-632531db7ed4?auto=format&fit=crop&w=600&q=75',
+            'Sekolah': 'https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=600&q=75',
+            'Teknologi': 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=600&q=75',
+            'Service': 'https://images.unsplash.com/photo-1581092921461-eab62e97a780?auto=format&fit=crop&w=600&q=75'
+        };
+
+        const DEFAULT_CATALOG = [
+            { id: 'PRD-01', name: 'Kertas HVS A4 80 GSM (1 Dus / 5 Rim)', category: 'ATK', price: 275000, unit: 'Dus', img: 'https://images.unsplash.com/photo-1586075010923-2dd4570fb338?auto=format&fit=crop&w=600&q=75', desc: 'Kertas putih cerah standar dokumen kantor dan administrasi sekolah.' },
+            { id: 'PRD-02', name: 'Paket Tinta Printer Original (CMYK)', category: 'ATK', price: 360000, unit: 'Set', img: 'https://images.unsplash.com/photo-1612815154858-60aa4c59eaa6?auto=format&fit=crop&w=600&q=75', desc: 'Tinta botol isi ulang original untuk printer inkjet perkantoran & TU.' },
+            { id: 'PRD-03', name: 'Paket Meja & Kursi Siswa Ergonomis', category: 'Sekolah', price: 650000, unit: 'Set', img: 'https://images.unsplash.com/photo-1580582932707-520aed937b7b?auto=format&fit=crop&w=600&q=75', desc: 'Rangka besi hollow powder coating dengan papan meja kayu lapis kokoh.' },
+            { id: 'PRD-04', name: 'Papan Tulis Whiteboard Magnetic + Stand', category: 'Sekolah', price: 1150000, unit: 'Unit', img: 'https://images.unsplash.com/photo-1532619675605-1ede6c2ed2b0?auto=format&fit=crop&w=600&q=75', desc: 'Ukuran 120x240 cm lengkap dengan roda pengunci dan tatakan spidol.' },
+            { id: 'PRD-05', name: 'PC All-in-One Admin & Lab Komputer', category: 'Teknologi', price: 7850000, unit: 'Unit', img: 'https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?auto=format&fit=crop&w=600&q=75', desc: 'Prosesor Core i5, RAM 16GB, SSD 512GB, siap pakai untuk lab & kantor.' },
+            { id: 'PRD-06', name: 'Proyektor DLP HD + Layar Tripod 70"', category: 'Teknologi', price: 5400000, unit: 'Paket', img: 'https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=600&q=75', desc: 'Kecerahan 3800 lumens untuk ruang rapat perusahaan dan ruang kelas.' },
+            { id: 'PRD-07', name: 'Paket Maintenance Lab Komputer / Kantor', category: 'Service', price: 1500000, unit: 'Paket', img: 'https://images.unsplash.com/photo-1597872200969-2b65d56bd16b?auto=format&fit=crop&w=600&q=75', desc: 'Pembersihan hardware, optimasi OS, antivirus & pengecekan jaringan (s/d 15 PC).' },
+            { id: 'PRD-08', name: 'Service & Reset Printer + Pembersihan Head', category: 'Service', price: 175000, unit: 'Unit', img: 'https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=600&q=75', desc: 'Penanganan hasil cetak bergaris, paper jam, dan perawatan mekanik printer.' }
+        ];
+
+        const DEFAULT_TICKETS = [
+            {
+                id: 'SRV-2601',
+                customer: 'SMA Negeri 1 Merdeka',
+                phone: '0812-9988-7766',
+                device: 'Proyektor / Smartboard',
+                issue: 'Tampilan redup dan kipas pendingin berbunyi keras di ruang aula.',
+                status: 'Dalam Pengerjaan',
+                createdAt: '03 Des 2026'
+            },
+            {
+                id: 'SRV-2602',
+                customer: 'CV Bina Karya Sejahtera',
+                phone: '0857-1122-3344',
+                device: 'Printer / Scanner',
+                issue: 'Tinta hitam tidak keluar setelah penggantian cartridge.',
+                status: 'Selesai / Siap Diambil',
+                createdAt: '02 Des 2026'
+            }
+        ];
+
+        let catalogItems = [];
+        let rabItems = [
+            { id: 1, name: 'Kertas HVS A4 80 GSM (1 Dus / 5 Rim)', qty: 4, unit: 'Dus', price: 275000 },
+            { id: 2, name: 'Paket Maintenance Lab Komputer / Kantor', qty: 1, unit: 'Paket', price: 1500000 }
+        ];
+        let serviceTickets = [];
+        let siplahConfig = { ...DEFAULT_SIPLAH_CONFIG };
+        let activeCatalogCategory = 'ALL';
+        let isAdminAuthenticated = false;
+
+        // ==========================================
+        // 2. INISIALISASI & LOCALSTORAGE
+        // ==========================================
+        function initApp() {
+            try {
+                const savedSiplah = localStorage.getItem('jijuken_siplah_v1');
+                if (savedSiplah) {
+                    siplahConfig = { ...DEFAULT_SIPLAH_CONFIG, ...JSON.parse(savedSiplah) };
+                }
+                applySiplahConfigToUI();
+
+                const savedCatalog = localStorage.getItem('jijuken_catalog_v2');
+                catalogItems = savedCatalog ? JSON.parse(savedCatalog) : [...DEFAULT_CATALOG];
+
+                const savedTickets = localStorage.getItem('jijuken_tickets_v1');
+                serviceTickets = savedTickets ? JSON.parse(savedTickets) : [...DEFAULT_TICKETS];
+
+                const savedAnnouncement = localStorage.getItem('jijuken_announcement_v1');
+                if (savedAnnouncement) {
+                    document.getElementById('announcement-text').textContent = savedAnnouncement;
+                }
+
+                const today = new Date().toLocaleDateString('id-ID', { day: '2-digit', month: 'long', year: 'numeric' });
+                document.getElementById('rab-doc-date').textContent = `Tanggal: ${today}`;
+                document.getElementById('rab-doc-no').textContent = `No: JJK/RAB/${new Date().getFullYear()}/${Math.floor(100 + Math.random() * 899)}`;
+
+                renderRabPreview();
+                renderServiceTickets();
+                renderCatalog();
+                lucide.createIcons();
+            } catch (err) {
+                console.error('Gagal memuat data aplikasi:', err);
+            }
+        }
+
+        function applySiplahConfigToUI() {
+            const safeUrl = siplahConfig.url && siplahConfig.url.trim() ? siplahConfig.url.trim() : DEFAULT_SIPLAH_CONFIG.url;
+            document.querySelectorAll('.siplah-dynamic-link').forEach(anchor => {
+                anchor.href = safeUrl;
+            });
+            document.querySelectorAll('.siplah-label-text').forEach(el => {
+                el.textContent = siplahConfig.label || DEFAULT_SIPLAH_CONFIG.label;
+            });
+            const footerPhone = document.getElementById('footer-phone-text');
+            if (footerPhone) {
+                footerPhone.textContent = siplahConfig.phone || DEFAULT_SIPLAH_CONFIG.phone;
+            }
+            const testLink = document.getElementById('admin-siplah-test-link');
+            if (testLink) {
+                testLink.href = safeUrl;
+            }
+        }
+
+        function formatRupiah(num) {
+            return 'Rp ' + Number(num || 0).toLocaleString('id-ID');
+        }
+
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const colors = type === 'error'
+                ? 'bg-red-600 text-white border-red-700'
+                : type === 'info'
+                ? 'bg-slate-900 text-white border-slate-700'
+                : 'bg-emerald-600 text-white border-emerald-700';
+
+            toast.className = `pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-xl shadow-lg border text-xs sm:text-sm font-medium transition-all transform translate-y-2 opacity-0 ${colors}`;
+            toast.innerHTML = `<i data-lucide="${type === 'error' ? 'alert-circle' : 'check-circle-2'}" class="w-4 h-4 shrink-0"></i><span>${message}</span>`;
+            container.appendChild(toast);
+            lucide.createIcons();
+
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            });
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 3200);
+        }
+
+        // ==========================================
+        // 3. NAVIGASI TAB & PINTASAN LAYANAN
+        // ==========================================
+        function switchAppTab(tabName) {
+            document.querySelectorAll('.app-panel').forEach(panel => panel.classList.add('hidden'));
+            document.querySelectorAll('.app-tab-btn').forEach(btn => {
+                btn.classList.remove('bg-blue-600', 'text-white', 'shadow-sm');
+                btn.classList.add('text-slate-600', 'hover:bg-slate-100');
+            });
+
+            document.getElementById(`panel-${tabName}`).classList.remove('hidden');
+            const activeBtn = document.getElementById(`tab-btn-${tabName}`);
+            activeBtn.classList.remove('text-slate-600', 'hover:bg-slate-100');
+            activeBtn.classList.add('bg-blue-600', 'text-white', 'shadow-sm');
+            lucide.createIcons();
+        }
+
+        function requestQuoteForCategory(categoryName) {
+            const selectEl = document.getElementById('rab-category');
+            selectEl.value = categoryName;
+            switchAppTab('rab');
+            renderRabPreview();
+            document.getElementById('portal-kerja').scrollIntoView({ behavior: 'smooth' });
+            showToast(`Kategori "${categoryName}" dipilih pada Generator RAB.`, 'info');
+        }
+
+        // ==========================================
+        // 4. LOGIKA GENERATOR PENAWARAN / RAB
+        // ==========================================
+        function addRabItem() {
+            const nameInput = document.getElementById('rab-item-name');
+            const qtyInput = document.getElementById('rab-item-qty');
+            const unitInput = document.getElementById('rab-item-unit');
+            const priceInput = document.getElementById('rab-item-price');
+
+            const name = nameInput.value.trim();
+            const qty = parseInt(qtyInput.value, 10) || 1;
+            const unit = unitInput.value.trim() || 'Unit';
+            const price = parseFloat(priceInput.value) || 0;
+
+            if (!name) {
+                showToast('Harap isi nama barang atau jasa terlebih dahulu.', 'error');
+                nameInput.focus();
+                return;
+            }
+            if (price <= 0) {
+                showToast('Harap masukkan harga satuan yang valid.', 'error');
+                priceInput.focus();
+                return;
+            }
+
+            rabItems.push({ id: Date.now(), name, qty, unit, price });
+            nameInput.value = '';
+            qtyInput.value = '1';
+            priceInput.value = '';
+            renderRabPreview();
+            showToast('Item berhasil ditambahkan ke daftar penawaran.');
+        }
+
+        function removeRabItem(id) {
+            rabItems = rabItems.filter(item => item.id !== id);
+            renderRabPreview();
+        }
+
+        function resetRabForm() {
+            rabItems = [];
+            document.getElementById('rab-client-name').value = '';
+            renderRabPreview();
+            showToast('Formulir penawaran telah dikosongkan.', 'info');
+        }
+
+        function saveRabHistory() {
+            const client = document.getElementById('rab-client-name').value.trim() || 'Klien Umum';
+            localStorage.setItem('jijuken_last_rab_v1', JSON.stringify({
+                client,
+                category: document.getElementById('rab-category').value,
+                items: rabItems,
+                savedAt: new Date().toISOString()
+            }));
+            showToast(`Ringkasan RAB untuk "${client}" tersimpan di browser.`);
+        }
+
+        function renderRabPreview() {
+            const clientName = document.getElementById('rab-client-name').value.trim() || 'Instansi / Sekolah Tujuan';
+            const category = document.getElementById('rab-category').value;
+            const taxMode = document.getElementById('rab-tax-mode').value;
+
+            document.getElementById('preview-client-name').textContent = clientName;
+            document.getElementById('preview-category').textContent = category;
+
+            const tbody = document.getElementById('rab-items-tbody');
+            tbody.innerHTML = '';
+
+            let subtotal = 0;
+
+            if (rabItems.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="6" class="py-8 text-center text-slate-400 text-xs">
+                            Belum ada item dalam penawaran. Silakan tambah barang/jasa dari form di samping atau pilih dari Katalog.
+                        </td>
+                    </tr>
+                `;
+            } else {
+                rabItems.forEach((item, idx) => {
+                    const lineTotal = item.qty * item.price;
+                    subtotal += lineTotal;
+                    const tr = document.createElement('tr');
+                    tr.innerHTML = `
+                        <td class="py-2.5 px-3 text-slate-600">${idx + 1}</td>
+                        <td class="py-2.5 px-3 font-medium text-slate-900">${item.name}</td>
+                        <td class="py-2.5 px-3 text-center text-slate-700">${item.qty} ${item.unit}</td>
+                        <td class="py-2.5 px-3 text-right text-slate-700">${formatRupiah(item.price)}</td>
+                        <td class="py-2.5 px-3 text-right font-semibold text-slate-900">${formatRupiah(lineTotal)}</td>
+                        <td class="py-2.5 px-2 text-center no-print">
+                            <button onclick="removeRabItem(${item.id})" title="Hapus item" class="text-red-500 hover:text-red-700 p-1 rounded hover:bg-red-50">
+                                <i data-lucide="trash-2" class="w-4 h-4"></i>
+                            </button>
+                        </td>
+                    `;
+                    tbody.appendChild(tr);
+                });
+            }
+
+            const tax = taxMode === 'include' ? Math.round(subtotal * 0.11) : 0;
+            const grandTotal = subtotal + tax;
+
+            document.getElementById('rab-subtotal').textContent = formatRupiah(subtotal);
+            document.getElementById('rab-tax-row').style.display = taxMode === 'include' ? 'flex' : 'none';
+            document.getElementById('rab-tax').textContent = formatRupiah(tax);
+            document.getElementById('rab-grand-total').textContent = formatRupiah(grandTotal);
+            lucide.createIcons();
+        }
+
+        // ==========================================
+        // 5. LOGIKA TIKET & PELACAKAN JASA SERVICE
+        // ==========================================
+        function createServiceTicket(e) {
+            e.preventDefault();
+            const customer = document.getElementById('srv-customer').value.trim();
+            const phone = document.getElementById('srv-phone').value.trim() || '-';
+            const device = document.getElementById('srv-device').value;
+            const issue = document.getElementById('srv-issue').value.trim();
+
+            if (!customer || !issue) return;
+
+            const ticketCode = 'SRV-' + Math.floor(1000 + Math.random() * 9000);
+            const today = new Date().toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' });
+
+            serviceTickets.unshift({
+                id: ticketCode,
+                customer,
+                phone,
+                device,
+                issue,
+                status: 'Antrean Pengecekan',
+                createdAt: today
+            });
+
+            saveTicketsToStorage();
+            e.target.reset();
+            renderServiceTickets();
+            showToast(`Tiket service ${ticketCode} berhasil dibuat!`);
+        }
+
+        function updateTicketStatus(ticketId, newStatus) {
+            const ticket = serviceTickets.find(t => t.id === ticketId);
+            if (ticket) {
+                ticket.status = newStatus;
+                saveTicketsToStorage();
+                renderServiceTickets();
+                showToast(`Status tiket ${ticketId} diubah menjadi "${newStatus}".`, 'info');
+            }
+        }
+
+        function deleteServiceTicket(ticketId) {
+            serviceTickets = serviceTickets.filter(t => t.id !== ticketId);
+            saveTicketsToStorage();
+            renderServiceTickets();
+            showToast(`Tiket ${ticketId} dihapus.`, 'info');
+        }
+
+        function saveTicketsToStorage() {
+            localStorage.setItem('jijuken_tickets_v1', JSON.stringify(serviceTickets));
+        }
+
+        function getStatusBadgeStyle(status) {
+            switch (status) {
+                case 'Selesai / Siap Diambil':
+                    return 'bg-emerald-100 text-emerald-800 border-emerald-200';
+                case 'Dalam Pengerjaan':
+                    return 'bg-blue-100 text-blue-800 border-blue-200';
+                case 'Menunggu Sparepart':
+                    return 'bg-purple-100 text-purple-800 border-purple-200';
+                default:
+                    return 'bg-amber-100 text-amber-800 border-amber-200';
+            }
+        }
+
+        function renderServiceTickets() {
+            const search = document.getElementById('srv-search').value.toLowerCase();
+            const statusFilter = document.getElementById('srv-filter-status').value;
+            const listEl = document.getElementById('service-tickets-list');
+
+            const filtered = serviceTickets.filter(t => {
+                const matchesSearch = t.id.toLowerCase().includes(search) ||
+                    t.customer.toLowerCase().includes(search) ||
+                    t.device.toLowerCase().includes(search) ||
+                    t.issue.toLowerCase().includes(search);
+                const matchesStatus = statusFilter === 'ALL' || t.status === statusFilter;
+                return matchesSearch && matchesStatus;
+            });
+
+            document.getElementById('service-count-badge').textContent = `${serviceTickets.length} Total Tiket`;
+            listEl.innerHTML = '';
+
+            if (filtered.length === 0) {
+                listEl.innerHTML = `
+                    <div class="p-8 text-center rounded-2xl border border-dashed border-slate-300 text-slate-500 text-sm">
+                        Tidak ada tiket service yang sesuai dengan pencarian/filter.
+                    </div>
+                `;
+                return;
+            }
+
+            filtered.forEach(ticket => {
+                const card = document.createElement('div');
+                card.className = 'p-4 rounded-2xl border border-slate-200 bg-white hover:border-blue-300 transition shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4';
+                card.innerHTML = `
+                    <div class="space-y-1.5">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="font-mono text-xs font-bold px-2.5 py-0.5 rounded-md bg-slate-900 text-white">${ticket.id}</span>
+                            <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full border ${getStatusBadgeStyle(ticket.status)}">${ticket.status}</span>
+                            <span class="text-xs text-slate-400">• ${ticket.createdAt}</span>
+                        </div>
+                        <div class="font-bold text-slate-900 text-sm sm:text-base">${ticket.customer} <span class="text-xs font-normal text-slate-500">(${ticket.phone})</span></div>
+                        <div class="text-xs font-semibold text-blue-700">${ticket.device}</div>
+                        <p class="text-xs text-slate-600 leading-relaxed">${ticket.issue}</p>
+                    </div>
+                    <div class="flex sm:flex-col items-center sm:items-end gap-2 shrink-0">
+                        <select onchange="updateTicketStatus('${ticket.id}', this.value)" class="px-3 py-1.5 rounded-xl border border-slate-300 text-xs font-semibold bg-slate-50 text-slate-800 focus:ring-2 focus:ring-blue-500 outline-none">
+                            <option value="Antrean Pengecekan" ${ticket.status === 'Antrean Pengecekan' ? 'selected' : ''}>Antrean Pengecekan</option>
+                            <option value="Dalam Pengerjaan" ${ticket.status === 'Dalam Pengerjaan' ? 'selected' : ''}>Dalam Pengerjaan</option>
+                            <option value="Menunggu Sparepart" ${ticket.status === 'Menunggu Sparepart' ? 'selected' : ''}>Menunggu Sparepart</option>
+                            <option value="Selesai / Siap Diambil" ${ticket.status === 'Selesai / Siap Diambil' ? 'selected' : ''}>Selesai / Siap Diambil</option>
+                        </select>
+                        <button onclick="deleteServiceTicket('${ticket.id}')" class="text-xs text-red-500 hover:text-red-700 px-2 py-1 rounded hover:bg-red-50 flex items-center gap-1">
+                            <i data-lucide="trash-2" class="w-3.5 h-3.5"></i> Hapus
+                        </button>
+                    </div>
+                `;
+                listEl.appendChild(card);
+            });
+            lucide.createIcons();
+        }
+
+        // ==========================================
+        // 6. LOGIKA KATALOG CEPAT
+        // ==========================================
+        function setCatalogCategory(cat) {
+            activeCatalogCategory = cat;
+            document.querySelectorAll('.cat-filter-btn').forEach(btn => {
+                if (btn.dataset.cat === cat) {
+                    btn.classList.remove('bg-slate-100', 'text-slate-700');
+                    btn.classList.add('bg-blue-600', 'text-white');
+                } else {
+                    btn.classList.remove('bg-blue-600', 'text-white');
+                    btn.classList.add('bg-slate-100', 'text-slate-700');
+                }
+            });
+            renderCatalog();
+        }
+
+        function addCatalogItemToRab(productId) {
+            const prod = catalogItems.find(p => p.id === productId);
+            if (!prod) return;
+
+            const existing = rabItems.find(item => item.name === prod.name);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                rabItems.push({ id: Date.now(), name: prod.name, qty: 1, unit: prod.unit, price: prod.price });
+            }
+            renderRabPreview();
+            showToast(`"${prod.name}" ditambahkan ke Generator RAB.`);
+        }
+
+        function renderCatalog() {
+            const query = document.getElementById('catalog-search').value.toLowerCase();
+            const grid = document.getElementById('catalog-grid');
+
+            const filtered = catalogItems.filter(item => {
+                const matchCat = activeCatalogCategory === 'ALL' || item.category === activeCatalogCategory;
+                const matchQuery = item.name.toLowerCase().includes(query) || item.desc.toLowerCase().includes(query);
+                return matchCat && matchQuery;
+            });
+
+            grid.innerHTML = '';
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full py-10 text-center text-slate-500 text-sm border border-dashed border-slate-300 rounded-2xl">
+                        Barang atau layanan tidak ditemukan. Coba kata kunci lain atau tambahkan melalui Mode Admin.
+                    </div>
+                `;
+                return;
+            }
+
+            filtered.forEach(item => {
+                const badgeColor = item.category === 'ATK' ? 'bg-cyan-50 text-cyan-700 border-cyan-200'
+                    : item.category === 'Sekolah' ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+                    : item.category === 'Teknologi' ? 'bg-blue-50 text-blue-700 border-blue-200'
+                    : 'bg-amber-50 text-amber-700 border-amber-200';
+
+                const fallbackImg = CATEGORY_FALLBACK_IMAGES[item.category] || CATEGORY_FALLBACK_IMAGES['ATK'];
+                const imgSrc = (item.img && item.img.trim()) ? item.img.trim() : fallbackImg;
+
+                const card = document.createElement('div');
+                card.className = 'rounded-2xl border border-slate-200 bg-white overflow-hidden hover:shadow-lg transition flex flex-col justify-between group';
+                card.innerHTML = `
+                    <div>
+                        <div class="relative h-40 bg-slate-100 overflow-hidden">
+                            <img src="${imgSrc}"
+                                 alt="${item.name}"
+                                 onerror="this.onerror=null; this.src='${fallbackImg}';"
+                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <div class="absolute inset-0 bg-gradient-to-t from-slate-900/50 via-transparent to-transparent"></div>
+                            <span class="absolute top-2.5 left-2.5 text-[11px] font-bold px-2.5 py-0.5 rounded-full border backdrop-blur-sm bg-white/90 ${badgeColor}">${item.category}</span>
+                            <span class="absolute bottom-2 right-2.5 text-[10px] font-mono text-white/90 bg-black/40 px-2 py-0.5 rounded">${item.id}</span>
+                        </div>
+                        <div class="p-4 pb-2">
+                            <h4 class="font-bold text-slate-900 text-sm leading-snug">${item.name}</h4>
+                            <p class="text-xs text-slate-500 mt-1.5 leading-relaxed line-clamp-2">${item.desc}</p>
+                        </div>
+                    </div>
+                    <div class="p-4 pt-3 mt-2 border-t border-slate-100 flex items-center justify-between gap-2">
+                        <div>
+                            <div class="text-sm font-extrabold text-blue-700">${formatRupiah(item.price)}</div>
+                            <div class="text-[11px] text-slate-400">per ${item.unit}</div>
+                        </div>
+                        <button onclick="addCatalogItemToRab('${item.id}')" class="px-3 py-2 rounded-xl bg-slate-900 hover:bg-blue-600 text-white text-xs font-semibold transition flex items-center gap-1.5">
+                            <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                            Ke RAB
+                        </button>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+            lucide.createIcons();
+        }
+
+        // ==========================================
+        // 7. MODE ADMIN & SALIN KODE GOOGLE SITES
+        // ==========================================
+        function openAdminModal() {
+            document.getElementById('admin-modal').classList.remove('hidden');
+            if (isAdminAuthenticated) {
+                showAdminDashboard();
+            } else {
+                document.getElementById('admin-pin-screen').classList.remove('hidden');
+                document.getElementById('admin-dashboard-screen').classList.add('hidden');
+                document.getElementById('admin-pin-input').value = '';
+                document.getElementById('admin-pin-input').focus();
+            }
+            lucide.createIcons();
+        }
+
+        function closeAdminModal() {
+            document.getElementById('admin-modal').classList.add('hidden');
+        }
+
+        function verifyAdminPin() {
+            const pin = document.getElementById('admin-pin-input').value.trim();
+            if (pin === '1234') {
+                isAdminAuthenticated = true;
+                showAdminDashboard();
+                showToast('Login Admin berhasil.');
+            } else {
+                showToast('PIN salah! Gunakan PIN default: 1234', 'error');
+            }
+        }
+
+        function showAdminDashboard() {
+            document.getElementById('admin-pin-screen').classList.add('hidden');
+            document.getElementById('admin-dashboard-screen').classList.remove('hidden');
+            document.getElementById('admin-announcement-input').value = document.getElementById('announcement-text').textContent;
+            document.getElementById('admin-siplah-url').value = siplahConfig.url || DEFAULT_SIPLAH_CONFIG.url;
+            document.getElementById('admin-siplah-label').value = siplahConfig.label || DEFAULT_SIPLAH_CONFIG.label;
+            document.getElementById('admin-company-phone').value = siplahConfig.phone || DEFAULT_SIPLAH_CONFIG.phone;
+            renderAdminProductList();
+            lucide.createIcons();
+        }
+
+        function saveSiplahSettings() {
+            let urlInput = document.getElementById('admin-siplah-url').value.trim();
+            const labelInput = document.getElementById('admin-siplah-label').value.trim() || DEFAULT_SIPLAH_CONFIG.label;
+            const phoneInput = document.getElementById('admin-company-phone').value.trim() || DEFAULT_SIPLAH_CONFIG.phone;
+
+            if (!urlInput) {
+                showToast('Harap masukkan URL toko/katalog SIPLAH.', 'error');
+                return;
+            }
+            if (!/^https?:\/\//i.test(urlInput)) {
+                urlInput = 'https://' + urlInput;
+            }
+
+            siplahConfig = { url: urlInput, label: labelInput, phone: phoneInput };
+            localStorage.setItem('jijuken_siplah_v1', JSON.stringify(siplahConfig));
+            applySiplahConfigToUI();
+            showToast('Tautan Katalog SIPLAH & kontak berhasil diperbarui!');
+        }
+
+        function resetSiplahSettings() {
+            siplahConfig = { ...DEFAULT_SIPLAH_CONFIG };
+            localStorage.setItem('jijuken_siplah_v1', JSON.stringify(siplahConfig));
+            document.getElementById('admin-siplah-url').value = siplahConfig.url;
+            document.getElementById('admin-siplah-label').value = siplahConfig.label;
+            document.getElementById('admin-company-phone').value = siplahConfig.phone;
+            applySiplahConfigToUI();
+            showToast('Link SIPLAH dikembalikan ke alamat default.', 'info');
+        }
+
+        function updateAnnouncement() {
+            const text = document.getElementById('admin-announcement-input').value.trim();
+            if (!text) return;
+            document.getElementById('announcement-text').textContent = text;
+            localStorage.setItem('jijuken_announcement_v1', text);
+            showToast('Pengumuman perusahaan berhasil diperbarui.');
+        }
+
+        function saveAdminProduct() {
+            const editId = document.getElementById('admin-edit-id').value;
+            const name = document.getElementById('admin-prod-name').value.trim();
+            const category = document.getElementById('admin-prod-cat').value;
+            const price = parseFloat(document.getElementById('admin-prod-price').value) || 0;
+            const unit = document.getElementById('admin-prod-unit').value.trim() || 'Unit';
+            const img = document.getElementById('admin-prod-img').value.trim();
+            const desc = document.getElementById('admin-prod-desc').value.trim() || 'Produk/layanan resmi Jijuken_Corp.';
+
+            if (!name || price <= 0) {
+                showToast('Lengkapi nama produk dan harga yang valid.', 'error');
+                return;
+            }
+
+            if (editId) {
+                const idx = catalogItems.findIndex(p => p.id === editId);
+                if (idx !== -1) {
+                    catalogItems[idx] = { id: editId, name, category, price, unit, img, desc };
+                }
+                showToast('Item katalog berhasil diperbarui.');
+            } else {
+                const newId = 'PRD-' + Math.floor(10 + Math.random() * 90);
+                catalogItems.unshift({ id: newId, name, category, price, unit, img, desc });
+                showToast('Item baru berhasil ditambahkan ke katalog.');
+            }
+
+            localStorage.setItem('jijuken_catalog_v2', JSON.stringify(catalogItems));
+            cancelEditProduct();
+            renderCatalog();
+            renderAdminProductList();
+        }
+
+        function editAdminProduct(id) {
+            const item = catalogItems.find(p => p.id === id);
+            if (!item) return;
+            document.getElementById('admin-form-title').textContent = `Edit Item: ${item.name}`;
+            document.getElementById('admin-edit-id').value = item.id;
+            document.getElementById('admin-prod-name').value = item.name;
+            document.getElementById('admin-prod-cat').value = item.category;
+            document.getElementById('admin-prod-price').value = item.price;
+            document.getElementById('admin-prod-unit').value = item.unit;
+            document.getElementById('admin-prod-img').value = item.img || '';
+            document.getElementById('admin-prod-desc').value = item.desc;
+            document.getElementById('admin-cancel-edit-btn').classList.remove('hidden');
+        }
+
+        function cancelEditProduct() {
+            document.getElementById('admin-form-title').textContent = '3. Tambah Item Katalog Baru';
+            document.getElementById('admin-edit-id').value = '';
+            document.getElementById('admin-prod-name').value = '';
+            document.getElementById('admin-prod-price').value = '';
+            document.getElementById('admin-prod-unit').value = '';
+            document.getElementById('admin-prod-img').value = '';
+            document.getElementById('admin-prod-desc').value = '';
+            document.getElementById('admin-cancel-edit-btn').classList.add('hidden');
+        }
+
+        function deleteAdminProduct(id) {
+            catalogItems = catalogItems.filter(p => p.id !== id);
+            localStorage.setItem('jijuken_catalog_v2', JSON.stringify(catalogItems));
+            renderCatalog();
+            renderAdminProductList();
+            showToast('Item dihapus dari katalog.', 'info');
+        }
+
+        function renderAdminProductList() {
+            const list = document.getElementById('admin-product-list');
+            list.innerHTML = '';
+            catalogItems.forEach(item => {
+                const row = document.createElement('div');
+                row.className = 'p-3 bg-white flex items-center justify-between gap-2 text-xs';
+                row.innerHTML = `
+                    <div>
+                        <div class="font-bold text-slate-900">${item.name} <span class="text-slate-400 font-normal">(${item.category})</span></div>
+                        <div class="text-blue-600 font-semibold">${formatRupiah(item.price)} / ${item.unit}</div>
+                    </div>
+                    <div class="flex gap-1.5">
+                        <button onclick="editAdminProduct('${item.id}')" class="px-2.5 py-1 rounded bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold">Edit</button>
+                        <button onclick="deleteAdminProduct('${item.id}')" class="px-2.5 py-1 rounded bg-red-50 hover:bg-red-100 text-red-600 font-semibold">Hapus</button>
+                    </div>
+                `;
+                list.appendChild(row);
+            });
+        }
+
+        function openEmbedHelperModal() {
+            document.getElementById('embed-modal').classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        function closeEmbedHelperModal() {
+            document.getElementById('embed-modal').classList.add('hidden');
+        }
+
+        function copyFullHtmlCode() {
+            try {
+                const fullHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+                const textarea = document.createElement('textarea');
+                textarea.value = fullHtml;
+                textarea.style.position = 'fixed';
+                textarea.style.opacity = '0';
+                document.body.appendChild(textarea);
+                textarea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textarea);
+                showToast('Kode HTML lengkap berhasil disalin! Silakan tempel di Google Sites.');
+            } catch (err) {
+                showToast('Gagal menyalin kode otomatis. Salin manual dari blok kode.', 'error');
+            }
+        }
+
+        window.addEventListener('DOMContentLoaded', initApp);
+    </script>
+</body>
+</html>
